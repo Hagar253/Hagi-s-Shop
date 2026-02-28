@@ -62,11 +62,7 @@ export default function ProductsPage() {
   if (loading)
     return (
       <div className="flex flex-col items-center justify-center h-screen">
-        <img
-          src="/loading.gif"
-          alt="Loading"
-          className="w-40 h-40 mb-4"
-        />
+        <img src="/loading.gif" alt="Loading" className="w-40 h-40 mb-4"/>
         <p className="text-gray-700 text-lg">Loading products</p>
       </div>
     );
@@ -74,10 +70,7 @@ export default function ProductsPage() {
     if (error)
     return (
       <div className="flex flex-col items-center justify-center h-screen">
-        <img
-          src="/error.png"
-          alt="Error"
-          className="w-40 h-40 mb-4"
+        <img src="/error.png" alt="Error" className="w-40 h-40 mb-4"
         />
         <p className="text-center text-gray-700 text-lg">
           Something went wrong. Please refresh.
@@ -97,11 +90,7 @@ export default function ProductsPage() {
       {/* Hero banner */}
       <div className="max-w-7xl mx-auto px-4 pt-6">
         <div className="w-full bg-[#FFD8A8] rounded-[2.5rem] relative overflow-hidden group">
-          <img
-            src="/hero2.png" 
-            alt="hero banner"
-            className="w-full h-auto block transform scale-100 group-hover:scale-105 transition-transform duration-300"
-          />
+          <img src="/hero2.png" alt="hero banner" className="w-full h-auto block transform scale-100 group-hover:scale-105 transition-transform duration-300"/>
         </div>
       </div>
 
@@ -110,9 +99,7 @@ export default function ProductsPage() {
         {/* Sidebar Categories */}
         <aside className="w-full md:w-64 space-y-3">
           {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setCategoryFilter(cat)}
+            <button key={cat} onClick={() => setCategoryFilter(cat)}
               className={`w-full text-left px-6 py-4 rounded-2xl font-black text-xs tracking-wider transition-all border-2 ${
                 categoryFilter === cat 
                 ? "bg-[#C2410C] text-white border-[#C2410C] shadow-lg -translate-y-1" 
@@ -128,7 +115,7 @@ export default function ProductsPage() {
         <main className="flex-1">
           <div className="flex flex-col sm:flex-row justify-between items-end mb-8 gap-4">
             <h1 className="text-5xl font-black text-[#451A03] tracking-tighter">
-              {categoryFilter === 'all' ? 'Coats' : categoryFilter}
+              {categoryFilter === 'all' ? 'All Products' : categoryFilter}
             </h1>
             
             {/* Sort by price dropdown */}

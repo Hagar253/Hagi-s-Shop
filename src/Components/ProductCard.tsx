@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Product } from "@/types/product";
+import AddToCartButton from "@/Components/AddToCartButton";
 
 export default function ProductCard({ product }: { product: Product }) {
+
   return (
     <div className="bg-white rounded-[2rem] p-5 shadow-sm hover:shadow-xl transition-all border border-[#FEF3C7] group flex flex-col">
       <div className="bg-[#FFF9F0] rounded-[1.5rem] overflow-hidden mb-4 relative aspect-square flex items-center justify-center p-4">
@@ -24,6 +26,8 @@ export default function ProductCard({ product }: { product: Product }) {
           View
         </Link>
       </div>
+      {/* Add to cart button */}
+      <AddToCartButton product={product} className="mt-4 w-full" />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Product } from "@/types/product";
 import { ArrowLeft } from "lucide-react";
+import AddToCartButton from "@/Components/AddToCartButton";
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
@@ -40,7 +41,7 @@ export default function ProductDetailsPage() {
 
   if (error)
     return (
-      <div className="flex flex-col items-center justify-center h-screen bg-[#FFFBF0]">
+      <div className="flex flex-col items-center justify-center h-screen bg-[#FFFBF0]" >
         <img src="/error.png" alt="Error" className="w-40 h-40 mb-4" />
         <p className="text-lg text-[#78350F] font-bold">Oops, something went wrong. Please refresh.</p>
         <button
@@ -56,7 +57,7 @@ export default function ProductDetailsPage() {
 
   return (
     <div className="min-h-screen p-6">
-      <div className="max-w-6xl mx-auto relative">
+      <div className="max-w-6xl mx-auto relative mt-20">
         {/* Back Button */}
         <button onClick={() => router.push("/products")} className="absolute top-6 left-6 group flex items-center justify-center w-12 h-12 bg-[#78350F] text-white rounded-full transition-all duration-300 shadow-md z-10">
           <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform duration-300" />
@@ -85,6 +86,9 @@ export default function ProductDetailsPage() {
             <p className="text-4xl font-black text-[#451A03]">
               ${product.price}
             </p>
+            
+            {/* Add to card button */}
+            <AddToCartButton product={product} className="flex-1 max-w-[200px] mt-10" />
           </div>
         </div>
       </div>
